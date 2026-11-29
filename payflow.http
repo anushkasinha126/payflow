@@ -1,0 +1,17 @@
+### Register a new user
+#POST http://localhost:8080/payflow/users
+#Content-Type: application/json
+#
+#{
+#  "name": "Anushka",
+#  "email": "anushka@example.com"
+#}
+#
+####
+POST http://localhost:8080/payflow/users
+Content-Type: application/json
+
+{
+  "name": "",
+  "email": ""
+}
