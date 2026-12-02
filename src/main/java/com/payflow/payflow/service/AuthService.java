@@ -50,6 +50,6 @@ public class AuthService {
         String token = jwtService.generateToken(user.getEmail());
 
         log.info("JWT Generated Successfully");
-        return new AuthResponse(token, "Bearer", 900000);
+        return new AuthResponse(token, "Bearer",  jwtService.getExpirationInSeconds());
     }
 }

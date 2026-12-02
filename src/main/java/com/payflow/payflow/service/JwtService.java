@@ -1,5 +1,6 @@
 package com.payflow.payflow.service;
 
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
@@ -38,13 +39,15 @@ public class JwtService {
                 .compact();
     }
 
-    public String extractEmail(String token) {
-
+    public Claims extractClaims(String token) {
         return Jwts.parser()
                 .verifyWith(secretKey)
                 .build()
                 .parseSignedClaims(token)
-                .getPayload()
-                .getSubject();
+                .getPayload();
+    }
+
+    public long getExpirationInSeconds() {
+        return expiration/1000;
     }
 }
