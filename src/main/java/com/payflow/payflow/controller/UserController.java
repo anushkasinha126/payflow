@@ -6,7 +6,11 @@ import com.payflow.payflow.entity.User;
 import com.payflow.payflow.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/payflow/users")
@@ -35,5 +39,14 @@ public class UserController {
                 user.getEmail(),
                 user.getCreatedAt()
         );
+    }
+
+    @GetMapping("/me")
+    @ResponseStatus(HttpStatus.OK)
+    public ResponseEntity<UserResponse> getCurrentUser(Authentication authentication) {
+        UUID userId = UUID.fromString(authentication.getName());
+        UserResponse user=userService.getCurrentUser(userId);
+        return new ResponseEntity<>(user, HttpStatus.OK);
+
     }
 }

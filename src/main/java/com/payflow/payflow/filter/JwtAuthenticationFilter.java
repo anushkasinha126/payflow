@@ -14,6 +14,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+import java.util.UUID;
 
 @Slf4j
 @Component
@@ -43,23 +44,21 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         try {
             var claims = jwtService.extractClaims(token);
-            String email = claims.getSubject();
 
-            if (email != null
-                    && claims.getExpiration() != null
-                    && claims.getExpiration().after(new java.util.Date())
-                    && SecurityContextHolder.getContext().getAuthentication() == null) {
+            UUID userId = UUID.fromString(claims.getSubject());
+
+            if (SecurityContextHolder.getContext().getAuthentication() == null) {
 
                 UsernamePasswordAuthenticationToken authentication =
                         new UsernamePasswordAuthenticationToken(
-                                email,
+                                userId.toString(),
                                 null,
                                 java.util.Collections.emptyList()
                         );
 
                 SecurityContextHolder.getContext().setAuthentication(authentication);
 
-                log.debug("JWT authentication successful");
+                log.debug("JWT authentication successful for userId: {}", userId);
             }
 
         } catch (JwtException | IllegalArgumentException ex) {
